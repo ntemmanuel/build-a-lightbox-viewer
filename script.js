@@ -10,12 +10,15 @@ galleryItem.forEach(image => {
     let fullSizeSrc = image.src.replace("-thumbnail", "")
     lightboxImage.src = fullSizeSrc
     lightbox.style.display = "flex"
-    gallery.style.display = "none"
-    // console.log(fullSizeSrc)
   })
 })
 
 closeBtn.addEventListener("click", () => {
   lightbox.style.display = "none"
-  gallery.style.display = "grid"
+})
+
+lightbox.addEventListener("click", (e) => {
+  if(e.target === lightbox){
+    lightbox.style.display = "none"
+  }
 })
